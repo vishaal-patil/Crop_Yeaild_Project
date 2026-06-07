@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Crop Yield Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #e0f7fa, #e8f5e9);
+            text-align: center;
+            padding: 20px;
+        }
+        h1 {
+            color: #2e7d32;
+        }
+        form {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            display: inline-block;
+            box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        input {
+            margin: 10px;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            background: #2e7d32;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #1b5e20;
+        }
+        .result {
+            font-size: 20px;
+            color: #d32f2f;
+            margin-top: 20px;
+        }
+        img {
+            margin-top: 20px;
+            max-width: 600px;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🌱 Crop Yield Prediction</h1>
+
+    <form method="post">
+        {% for feature in features %}
+            <div>
+                <label>{{ feature }}:</label>
+                <input type="number" step="any" name="{{ feature }}" required>
+            </div>
+        {% endfor %}
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+        <div class="result">
+            📊 Predicted Yield: <b>{{ prediction }}</b>
+        </div>
+    {% endif %}
+
+    {% if plot %}
+        <h3>Feature Importance</h3>
+        <img src="data:image/png;base64,{{ plot }}" alt="Feature Importance Plot"/>
+    {% endif %}
+</body>
+</html>
